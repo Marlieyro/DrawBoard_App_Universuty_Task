@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web DrawBoard</title>
+
+    <!-- Підключаємо файл стилів -->
+    <link rel="stylesheet" href="boardStyle.css">
+
+    <!-- Підключаємо JS-файли (defer означає, що він виконається після завантаження HTML) -->
+    <script src="boardNewVersion.js" defer></script>
+    <script src="internalBoardChat.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- Контейнер для всього додатку -->
+<div class="app-container">
+
+    <!-- Верхня панель інструментів -->
+    <header id="toolbar">
+        <h1 class="logo">DrawBoard</h1>
+
+        <!-- Група інструментів -->
+        <div class="tools-container">
+
+            <!-- Вибір кольору -->
+            <div class="tool-group">
+                <label for="colorPicker">Колір:</label>
+                <input type="color" id="colorPicker" value="#000000">
+            </div>
+
+            <!-- Вибір розміру пера -->
+            <div class="tool-group">
+                <label for="sizeSlider">Розмір:</label>
+                <input type="range" id="sizeSlider" min="1" max="50" value="5">
+                <span id="sizeValue">5</span>
+            </div>
+
+            <!-- Функціональні кнопки -->
+            <div class="tool-group">
+                <button id="penButton" class="tool-button active" title="Перо">
+                    <img src="icons/draw.png" alt="Перо">
+                </button>
+                <button id="lineButton" class="tool-button" title="Лінія">
+                    <img src="icons/line.png" alt="Лінія">
+                </button>
+                <button id="rectButton" class="tool-button" title="Прямокутник">
+                    <img src="icons/square.png" alt="Прямокутник">
+                </button>
+                <button id="circleButton" class="tool-button" title="Коло">
+                    <img src="icons/circle.png" alt="Коло">
+                </button>
+                <button id="eraserButton" class="tool-button" title="Ластик">
+                    <img src="icons/eraser.png" alt="Ластик">
+                </button>
+            </div>
+
+            <!-- Маніпуляції з текстом -->
+            <div class="tool-group">
+                <button id="textButton" class="tool-button" title="Текст">
+                    <img src="icons/text.png" alt="Текст">
+                </button>
+                    <select id="fontSelect" class="tool-select">
+                        <option value="Arial">Arial</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                    </select>
+                <input type="number" id="fontSizeInput" class="tool-input" value="16" min="8" max="100">
+                <label for="fontSizeInput">px</label>
+            </div>
+
+            <div class="tool-group">
+                <button id="clearButton" class="tool-button">Очистити</button>
+                <!-- Кнопка збереження дошки -->
+                <button id="saveAsPngBtn" class="tool-button" title="Зберегти дошку як PNG">
+                    <img src="icons/save.png" alt="Зберегти">
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Основна робоча область з канвасом -->
+    <main class="canvas-container">
+        <canvas id="drawBoard"></canvas>
+        <div id="cursor-overlay"></div>
+    </main>
+
+    <!-- Відкриття чату -->
+    <aside id="chat-sidebar" class="chat-sidebar">
+
+        <div id="chat-toggle-btn" class="chat-toggle">
+            &laquo;
+        </div>
+
+        <div class="chat-content">
+            <h3 class="chat-title">Чат кімнати</h3>
+            <div id="chat-messages" class="chat-messages"></div>
+            <input type="text" id="chat-input" class="chat-input" placeholder="Написати повідомлення...">
+        </div>
+
+    </aside>
+
+</div>
+
+</body>
+</html>
+

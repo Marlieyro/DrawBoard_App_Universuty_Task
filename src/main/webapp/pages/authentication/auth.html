@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>BoardRegistration</title>
+
+    <style>
+
+        :root {
+            --bg: #f7f7f8;
+            --text: #111;
+            --muted: #666;
+            --accent: #2b6cb0;
+            --err: #c53030;
+            --ok: #2f855a;
+            font-family: system-ui, -apple-system, "Segoe Ui", Roboto, Arial;
+        }
+
+        /* Глобальне скидання відступів */
+        *{box-sizing:border-box}
+
+        /* Розтягує html та body на весь екран */
+        html,body{height: 100%}
+
+        /* Основний стиль сторінки: центрування вмісту */
+        body{
+            margin:0;
+            background:var(--bg);
+            color:var(--text);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:24px;
+        }
+
+        /* Стиль самої форми, робить елементи вертикальними */
+        .form{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Стиль для текстових міток (label) */
+        .label{
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        /* Стиль для полів вводу (input) */
+        .input{
+            padding: 10px 12px;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+
+        }
+
+        /* Стиль поля вводу при фокусі (коли на нього клікнули) */
+        .input:focus{
+            border-color: var(--accent);
+            box-shadow:0 0 0 3px rgba(43,108,176,0.08)
+        }
+
+        /* Стиль для кнопки "Connect" */
+        .btn{
+            margin-top:8px;
+            padding:10px 14px;
+            font-size:1rem;
+            background:var(--accent);
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        /* Ефект при наведенні на кнопку */
+        .btn:hover{
+            filter:brightness(0.95)
+        }
+
+        /* Стиль для повідомлень (помилки або успіху) */
+        .msg{
+            margin: 8px 0 0 0;
+            font-size: 0.95rem;
+            min-height: 1.2rem;
+            color: var(--ok);
+        }
+
+        /* Клас для повідомлення про помилку */
+        .msg-err{color: var(--err)}
+        /* Клас для повідомлення про успіх */
+        .msg--ok{color: var(--ok);}
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Форма для вводу ід і імені -->
+<form id="formaJoin" class="form" method="POST" action="/auth-to-drawBoard">
+    <label for="userName" class="label">Name</label>
+    <input type="text" id="userName" name="userName" class="input" placeholder="Your name"
+           required minlength="2">
+
+    <label for="roomId" class="label">Код</label>
+    <input type="text" id="roomId" name="roomId" class="input" placeholder="" required pattern="[\w-]{3,}">
+
+    <button type="submit" class="btn">Connect</button>
+    <p id="msg" class="msg" aria-live="polite"></p>
+</form>
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+
+        // Якщо сервлет повернув нас із помилкою
+        if (error === 'true') {
+            const msgElement = document.getElementById('msg');
+            msgElement.textContent = 'Ім\'я та код кімнати не можуть бути порожніми!';
+            msgElement.classList.add('error');
+        }
+    });
+
+</script>
+
+</body>
+</html>
